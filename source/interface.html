@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>HTC Lab — Micro-channel flow boiling</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="activity" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-7h5"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V9m7 11V4m7 16v-7M2 20h20"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 15a7 7 0 1 0 14 0C19 10 14 6 12 2Z"/><path d="M8 15a4 4 0 0 0 3 3"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</defs></svg>
+<header>
+  <div class="wrap bar">
+    <div class="wordmark"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#007d78"/><g stroke="white" stroke-linecap="round" stroke-width="2.45" fill="none"><path d="M8 15h8c5 0 5-6 10-6h6M8 22h9c5 0 5-6 10-6h5M8 29h10c5 0 5-6 10-6h4"/></g><circle cx="29" cy="30" r="2.6" fill="#ffbe65"/></svg>HTC Lab <span>MFE411TC</span></div>
+    <nav id="nav"></nav>
+    <div class="tools">
+      <button id="method" class="icon"><svg><use href="#info"/></svg></button>
+      <button id="lang">中文</button>
+      <button id="fullscreen" class="icon"><svg><use href="#full"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="live" class="page">
+    <div class="sectionHead"><h1 data-t="title"></h1><div id="presets" class="segments"></div></div>
+    <div class="work">
+      <aside class="card inputs">
+        <div class="line"><h2 data-t="conditions"></h2><button id="reset" class="textBtn"><svg><use href="#reset"/></svg><span data-t="reset"></span></button></div>
+        <div class="pair">
+          <label><span data-t="fluid"></span><span class="select"><select id="fluid"></select></span></label>
+          <label><span data-t="diameter"></span><span class="select"><select id="diam"></select></span></label>
+        </div>
+        <label><span data-t="state"></span><span class="select"><select id="sat"></select></span></label>
+        <div id="controls"></div>
+        <div class="rangeNote"><svg><use href="#info"/></svg><span id="rangeNote"></span></div>
+      </aside>
+      <div class="readout">
+        <div class="hero">
+          <div class="heroText">
+            <div class="heroTitle"><span data-t="htc"></span></div>
+            <div class="result"><span id="prediction" aria-live="polite">—</span><span class="unit">W/(m²·K)</span></div>
+            <div id="delta"></div>
+          </div>
+          <div class="schematic">
+            <svg id="channel" viewBox="0 0 380 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="liquid" x2="0" y2="1"><stop stop-color="#0f566b"/><stop offset=".43" stop-color="#0a3c50"/><stop offset="1" stop-color="#106070"/></linearGradient>
+                <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#7297a5"/><stop offset=".33" stop-color="#335f72"/><stop offset=".94" stop-color="#1d4359"/></linearGradient>
+                <linearGradient id="copper" x2="0" y2="1"><stop stop-color="#ffcc83"/><stop offset=".45" stop-color="#d58a4f"/><stop offset="1" stop-color="#6d4b40"/></linearGradient>
+                <radialGradient id="vapour" cx=".38" cy=".25" r=".82"><stop stop-color="#91e8e2" stop-opacity=".55"/><stop offset=".58" stop-color="#4cabb3" stop-opacity=".18"/><stop offset="1" stop-color="#65c7ce" stop-opacity=".54"/></radialGradient>
+                <linearGradient id="edge"><stop stop-color="white" stop-opacity="0"/><stop offset=".10" stop-color="white"/><stop offset=".92" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+                <mask id="fade"><rect width="380" height="150" fill="url(#edge)"/></mask>
+                <clipPath id="tube"><rect x="0" y="38" width="380" height="63"/></clipPath>
+              </defs>
+              <g mask="url(#fade)">
+                <rect y="29" width="380" height="9" fill="url(#metal)"/>
+                <rect y="38" width="380" height="63" fill="url(#liquid)"/>
+                <path d="M0 38H380M0 100H380" stroke="#6bd2d9" stroke-width="1.25"/>
+                <g clip-path="url(#tube)">
+                  <g stroke="#5cc1c6" fill="none" stroke-width="1" opacity=".28">
+                    <path d="M0 56Q30 52 58 56T121 56T187 56T252 56T318 56T380 56M0 68Q40 72 87 68T165 68T242 68T320 68T400 68M0 84Q55 79 106 84T196 84T288 84T390 84"/>
+                  </g>
+                  <g id="bubbles"></g>
+                </g>
+                <rect y="101" width="380" height="9" fill="url(#copper)"/>
+              </g>
+              <g stroke="#8cdedb" stroke-width="1.5" stroke-linecap="round" fill="none"><path d="M116 15H256l-6-4m6 4-6 4"/></g>
+              <g id="heat" stroke="#ffb561" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4" fill="none"></g>
+            </svg>
+            <small data-t="schematic"></small>
+          </div>
+        </div>
+        <div class="card chart">
+          <div class="line"><h2 data-t="response"></h2><div id="axis" class="segments small"></div></div>
+          <div id="plotBox"><svg id="plot" role="img"></svg></div>
+          <div class="chartFoot"><span id="sweepLabel"></span><button class="textBtn" id="currentTest"></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="results" class="page" hidden>
+    <div class="sectionHead"><h1 data-t="testTitle"></h1><span class="caption" data-t="testCaption"></span></div>
+    <div class="work evidence">
+      <article class="card compare">
+        <div class="line"><h2 data-t="models"></h2><div class="select"><select id="metric"></select></div></div>
+        <div class="caption" id="metricHint"></div>
+        <div class="rank" id="modelBars"></div>
+        <div class="explain" id="metricNote"></div>
+        <div class="caption" data-t="modelSource"></div>
+      </article>
+      <article class="card compare">
+        <div class="line"><h2 data-t="importance"></h2></div>
+        <div class="caption" data-t="importanceHint"></div>
+        <div class="rank" id="featBars"></div>
+        <div class="explain" data-t="impNote"></div>
+        <div class="caption" data-t="impSource"></div>
+      </article>
+    </div>
+  </section>
+  <section id="errors" class="page" hidden>
+    <div class="sectionHead"><h1 data-t="errorsTitle"></h1><span class="caption" data-t="errorsCaption"></span></div>
+    <div class="work groups">
+      <article class="card groupPlot">
+        <div class="line"><h2 data-t="groupTitle"></h2><span class="average" id="meanLine"></span></div>
+        <div class="tableHead"><span data-t="fluid"></span><span data-t="nTest"></span><span>MAPE</span></div>
+        <div id="groupBars"></div>
+      </article>
+      <aside class="card groupInfo" id="groupInfo"></aside>
+    </div>
+  </section>
+  <footer><span id="footLeft"></span><button id="footMethod"><span data-t="method"></span><svg><use href="#arrow"/></svg></button></footer>
+</main>
+<dialog id="details"><div class="line"><h2 data-t="method"></h2><button class="icon" id="dismiss"><svg><use href="#close"/></svg></button></div><div id="notes"></div></dialog>
+<div id="loading" role="status"><strong>HTC Lab</strong><span>Loading local model…</span><noscript>Enable JavaScript to run this demo.</noscript></div>
+<script id="weights" type="application/octet-stream">__FOREST_DATA__</script>
+<script>
+"use strict";
+const data = __DEMO_META__;
+__APP__
+</script>
+</body>
+</html>
